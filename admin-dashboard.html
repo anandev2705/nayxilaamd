@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | AnanOFC</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <span><i class="fa-solid fa-chart-line"></i></span>
+                <div>
+                    <strong>AnanOFC</strong>
+                    <small>Admin Dashboard</small>
+                </div>
+            </div>
+            <nav>
+                <a href="#overview">Ringkasan</a>
+                <a href="#produk-admin">Kelola Produk</a>
+                <a href="#statistik-admin">Kelola Statistik</a>
+                <a href="#pengaturan">Pengaturan</a>
+            </nav>
+            <button id="logoutBtn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <p class="admin-eyebrow">Dashboard terpisah</p>
+                    <h1>Kelola produk, statistik, dan kontak toko</h1>
+                </div>
+                <a href="index.html" class="outline-admin-btn">Lihat Halaman Pengunjung</a>
+            </header>
+
+            <section id="overview" class="admin-overview-grid"></section>
+
+            <section id="produk-admin" class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">Produk</p>
+                        <h2>Tambah dan edit produk</h2>
+                    </div>
+                </div>
+                <form id="productForm" class="admin-form-grid">
+                    <input type="hidden" id="productId">
+                    <label>Nama Produk<input type="text" id="pName" required></label>
+                    <label>Kategori<input type="text" id="pCategory" placeholder="Contoh: Fashion" required></label>
+                    <label>Harga<input type="text" id="pPrice" placeholder="Contoh: Rp 250.000" required></label>
+                    <label>Link Gambar<input type="url" id="pImg" placeholder="https://..." required></label>
+                    <label class="full-width">Deskripsi Produk<textarea id="pDesc" rows="4" required></textarea></label>
+                    <div class="form-actions full-width">
+                        <button type="submit" class="primary-admin-btn" id="submitProductBtn">Simpan Produk</button>
+                        <button type="button" class="outline-admin-btn" id="cancelEditBtn">Batal Edit</button>
+                    </div>
+                </form>
+                <div id="productTable" class="data-list"></div>
+            </section>
+
+            <section id="statistik-admin" class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">Statistik</p>
+                        <h2>Tambah statistik agar tampil lebih banyak</h2>
+                    </div>
+                </div>
+                <form id="statForm" class="admin-form-grid compact-form">
+                    <input type="hidden" id="statId">
+                    <label>Judul Statistik<input type="text" id="sTitle" placeholder="Contoh: Pesanan Bulanan" required></label>
+                    <label>Nilai<input type="text" id="sValue" placeholder="Contoh: 320+" required></label>
+                    <label>Icon Font Awesome<input type="text" id="sIcon" placeholder="Contoh: fa-solid fa-chart-column"></label>
+                    <div class="form-actions full-width">
+                        <button type="submit" class="primary-admin-btn" id="submitStatBtn">Simpan Statistik</button>
+                        <button type="button" class="outline-admin-btn" id="cancelStatEditBtn">Batal Edit</button>
+                    </div>
+                </form>
+                <div id="statList" class="data-list"></div>
+            </section>
+
+            <section id="pengaturan" class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">Pengaturan Toko</p>
+                        <h2>Kontak WhatsApp toko</h2>
+                    </div>
+                </div>
+                <form id="settingForm" class="admin-form-grid compact-form">
+                    <label class="full-width">Nomor WhatsApp (format internasional tanpa +)<input type="text" id="waNumber" placeholder="628xxxxxxxxxx" required></label>
+                    <div class="form-actions full-width">
+                        <button type="submit" class="primary-admin-btn">Simpan Pengaturan</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

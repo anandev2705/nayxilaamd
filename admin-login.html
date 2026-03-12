@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | AnanOFC</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="admin-auth-body">
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <div class="auth-brand">
+                <span><i class="fa-solid fa-shield-halved"></i></span>
+                <div>
+                    <h1>Login Admin AnanOFC</h1>
+                    <p>Halaman ini terpisah dari tampilan pengunjung.</p>
+                </div>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>
+                    Username Admin
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </label>
+                <label>
+                    Password Admin
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </label>
+                <button type="submit" class="primary-admin-btn">Masuk ke Dashboard</button>
+                <p class="auth-hint">Default login: <strong>admin</strong> / <strong>admin123</strong></p>
+                <p id="loginMessage" class="auth-message"></p>
+            </form>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke halaman pengunjung</a>
+        </section>
+    </main>
+
+    <script src="admin-login.js"></script>
+</body>
+</html>

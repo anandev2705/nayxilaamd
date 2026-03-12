@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnanOFC | Katalog Produk Modern</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand" href="#hero">
+                <span class="brand-badge"><i class="fa-solid fa-store"></i></span>
+                <span>
+                    <strong>AnanOFC</strong>
+                    <small>Toko digital modern & terpercaya</small>
+                </span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="#produk" class="nav-link" data-target="produk">Produk</a>
+                <a href="#statistik" class="nav-link" data-target="statistik">Statistik</a>
+                <a href="#tentang" class="nav-link" data-target="tentang">Tentang</a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button id="searchBtn" class="ghost-btn" aria-label="Cari produk"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button id="hamburgerBtn" class="ghost-btn mobile-only" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <aside id="sidebar" class="sidebar">
+            <a href="#produk" class="nav-link" data-target="produk">Produk</a>
+            <a href="#statistik" class="nav-link" data-target="statistik">Statistik</a>
+            <a href="#tentang" class="nav-link" data-target="tentang">Tentang</a>
+        </aside>
+
+        <div id="searchOverlay" class="search-overlay">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Cari nama produk atau kategori...">
+                <button id="closeSearch" aria-label="Tutup pencarian"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <main>
+            <section id="hero" class="hero-card">
+                <div class="hero-copy">
+                    <span class="pill"><i class="fa-solid fa-bolt"></i> Tampilan baru AnanOFC</span>
+                    <h1>Produk pilihan dengan desain toko yang lebih premium.</h1>
+                    <p>Temukan produk terbaik berdasarkan kategori, lihat statistik toko yang lebih lengkap, dan hubungi admin dengan cepat untuk pemesanan.</p>
+                    <div class="hero-actions">
+                        <a href="#produk" class="primary-btn">Lihat Produk</a>
+                        <a href="#statistik" class="secondary-btn">Lihat Statistik</a>
+                    </div>
+                </div>
+                <div class="hero-panel">
+                    <div class="mini-card">
+                        <span>Produk aktif</span>
+                        <strong id="heroProductCount">0</strong>
+                    </div>
+                    <div class="mini-card">
+                        <span>Kategori</span>
+                        <strong id="heroCategoryCount">0</strong>
+                    </div>
+                    <div class="mini-card">
+                        <span>Rating layanan</span>
+                        <strong>4.9/5</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="produk" class="content-section active-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Katalog produk</p>
+                        <h2>Jelajahi kategori produk AnanOFC</h2>
+                    </div>
+                    <span class="section-meta" id="productCountLabel">0 produk</span>
+                </div>
+
+                <div class="toolbar-card">
+                    <div class="kategori-filter" id="kategoriFilter"></div>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+            </section>
+
+            <section id="statistik" class="content-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Performa toko</p>
+                        <h2>Statistik bisnis yang lebih lengkap</h2>
+                    </div>
+                    <span class="section-meta">Update otomatis dari dashboard admin</span>
+                </div>
+                <div class="stats-grid" id="statsContainer"></div>
+            </section>
+
+            <section id="tentang" class="content-section">
+                <div class="about-grid">
+                    <div class="about-card profile-card">
+                        <div class="profile-avatar">A</div>
+                        <h3>AnanOFC</h3>
+                        <p>Toko dengan tampilan modern untuk memudahkan pelanggan menemukan produk unggulan, memeriksa statistik, dan melakukan pemesanan dengan cepat.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Keunggulan Toko</h3>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-check"></i> Produk tersusun berdasarkan kategori</li>
+                            <li><i class="fa-solid fa-check"></i> Tampilan responsif dan lebih profesional</li>
+                            <li><i class="fa-solid fa-check"></i> Statistik toko lebih banyak dan informatif</li>
+                            <li><i class="fa-solid fa-check"></i> Admin punya dashboard edit produk lengkap</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <button class="close-modal" aria-label="Tutup detail">&times;</button>
+                <div class="modal-badge">Detail Produk</div>
+                <h3 id="modalTitle">Nama Produk</h3>
+                <p id="modalDesc">Deskripsi produk.</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div>
+                <strong>AnanOFC</strong>
+                <p>Katalog online dengan dashboard admin terpisah.</p>
+            </div>
+            <div class="footer-links">
+                <a href="admin-login.html">Login Admin</a>
+                <a href="#produk" class="nav-link" data-target="produk">Produk</a>
+                <a href="#statistik" class="nav-link" data-target="statistik">Statistik</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
