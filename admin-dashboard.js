@@ -61,7 +61,7 @@ function ensureData() {
         localStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(defaultStats));
     }
     if (!localStorage.getItem(STORAGE_KEYS.wa)) {
-        localStorage.setItem(STORAGE_KEYS.wa, '6281234567890');
+        localStorage.setItem(STORAGE_KEYS.wa, '6283841800798');
     }
 }
 
